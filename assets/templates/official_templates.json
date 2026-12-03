@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "name": "部分案件民事起诉状示范文本（试行）",
+    "source": "最高人民法院、司法部、中华全国律师协会关于印发部分案件民事起诉状、答辩状示范文本（试行）的通知",
+    "doc_no": "法〔2024〕46号",
+    "effective": "2024-03-04",
+    "scope": "11类常见民事纠纷；本注册表收录其中5类常用起诉状的完整要素行，其余案由使用通用骨架",
+    "note": "模板中的勾选项保留□，命中的项在生成时打√。未提供的字段保持空白，不虚构内容。",
+    "placeholder_syntax": {
+      "{{path}}": "按点分路径取值，如 amount_breakdown.principal",
+      "{{amount:path}}": "金额格式化（整数不带小数点）",
+      "{{date:path}}": "日期格式化为 YYYY年M月D日",
+      "{{check:path=value}}": "值相等输出√，否则输出□",
+      "{{n:path}}": "数组按序号展开为多行"
+    }
+  },
+  "common": {
+    "party_natural": "姓名：{{name}}\n性别：男{{check:gender=男}} 女{{check:gender=女}}\n出生日期：{{date:birth_date}}　民族：{{ethnicity}}\n工作单位：{{employer}}　职务：{{job_title}}　联系电话：{{phone}}\n住所地(户籍所在地):{{address}}\n经常居住地：{{residence}}",
+    "party_legal": "名称：{{name}}\n住所地(主要办事机构所在地):{{address}}\n注册地/登记地：{{registration_address}}\n法定代表人/主要负责人：{{legal_representative}}　职务：{{legal_rep_title}}　联系电话：{{phone}}\n统一社会信用代码：{{credit_code}}\n类型：有限责任公司□ 股份有限公司□ 上市公司□ 其他企业法人□ 事业单位□ 社会团体□ 基金会□ 社会服务机构□\n机关法人□ 农村集体经济组织法人□ 城镇农村的合作经济组织法人□ 基层群众性自治组织法人□\n个人独资企业□ 合伙企业□ 不具有法人资格的专业服务机构□ 国有□(控股□参股□)民营□",
+    "agent": "有□\n姓名：{{agent.name}}\n单位：{{agent.organization}}　职务：{{agent.title}}　联系电话：{{agent.phone}}\n代理权限：一般授权□ 特别授权□\n无□",
+    "delivery": "地址：{{delivery.address}}\n收件人：{{delivery.recipient}}\n电话：{{delivery.phone}}",
+    "electronic": "是□ 方式：短信□ 微信□ 传真□ 邮箱□ 其他□\n否□",
+    "intro_prefix": [
+      "为了方便您参加诉讼，保护您的合法权利，请填写本表。",
+      "1.起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。",
+      "2.本表所列内容是您提起诉讼以及人民法院查明案件事实所需，请务必如实填写。"
+    ],
+    "special_note": "★特别提示★\n《中华人民共和国民事诉讼法》第十三条第一款规定：“民事诉讼应当遵循诚信原则。”\n如果诉讼参加人违反上述规定，进行虚假诉讼、恶意诉讼，人民法院将视违法情形依法追究责任。"
+  },
+  "case_types": {
+    "private_loan": {
+      "subtitle": "(民间借贷纠纷)",
+      "intro_case": "3.本表所涉内容系针对民间借贷纠纷案件，有些内容可能与您的案件无关，您认为与案件无关的项目可以填“无”或不填；对于本表中勾选项可以在对应项打“√”；您认为另有重要内容需要列明的，可以在本表尾部或者另附页填写。",
+      "sections": [
+        {"name": "当事人信息", "auto": "parties", "rows": []},
+        {"name": "诉讼请求和依据", "rows": [
+          {"label": "1.本金", "hint": "截至 {{date:dates.as_of_date}} 止，尚欠本金 {{amount:amount_breakdown.principal}} 元(人民币，下同；如外币需特别注明)"},
+          {"label": "2.利息", "hint": "截至 {{date:dates.as_of_date}} 止，欠利息 {{amount:amount_breakdown.interest}} 元；计算方式：{{claims.1.calculation}}\n是否请求支付至实际清偿之日止：是□ 否□"},
+          {"label": "3.是否要求提前还款或解除合同", "hint": "是□ 提前还款(加速到期)□/解除合同□\n否□"},
+          {"label": "4.是否主张担保权利", "hint": "是□ 内容：{{security.description}}\n否□"},
+          {"label": "5.是否主张实现债权的费用", "hint": "是□ 明细：{{costs.detail}}\n否□"},
+          {"label": "6.其他请求", "hint": "{{other_requests}}"},
+          {"label": "7.标的总额", "hint": "{{amount:amount_breakdown.total_claimed}} 元"},
+          {"label": "8.请求依据", "hint": "合同约定：{{contract_clause}}\n法律规定：{{legal_basis}}"}
+        ]},
+        {"name": "约定管辖和诉讼保全", "rows": [
+          {"label": "1.有无仲裁、法院管辖约定", "hint": "有□ 合同条款及内容：{{jurisdiction_clause}}\n无□"},
+          {"label": "2.是否申请财产保全措施", "hint": "已经诉前保全：是□ 否□\n申请诉讼保全：是□ 否□\n保全法院：{{preservation.court}}　保全时间：{{date:preservation.date}}"}
+        ]},
+        {"name": "事实和理由", "rows": [
+          {"label": "1.合同签订情况(名称、编号、签订时间、地点等)", "hint": "{{contract_name}} {{contract_no}}\n签订时间：{{date:dates.contract_date}}　签订地点：{{contract_place}}"},
+          {"label": "2.签订主体", "hint": "贷款人：{{parties.plaintiffs.0.name}}\n借款人：{{parties.defendants.0.name}}"},
+          {"label": "3.借款金额", "hint": "约定：{{amount:amount_breakdown.principal}} 元\n实际提供：{{amount:disbursed_amount}} 元"},
+          {"label": "4.借款期限", "hint": "是否到期：是{{due_yes}} 否{{due_no}}\n约定期限：{{date:dates.incident_date}} 起至 {{date:dates.repayment_deadline}} 止"},
+          {"label": "5.借款利率", "hint": "利率{{rate_mark}} {{interest_rate_pct}} %/年(季/月)(合同条款：第 {{rate_clause}} 条)"},
+          {"label": "6.借款提供时间", "hint": "{{date:dates.incident_date}}，{{amount:disbursed_amount}} 元"},
+          {"label": "7.还款方式", "hint": "等额本息□ 等额本金□ 到期一次性还本付息□ 按月计息、到期一次性还本□ 按季计息、到期一次性还本□ 按年计息、到期一次性还本□ 其他□"},
+          {"label": "8.还款情况", "hint": "已还本金：{{amount:repaid.principal}} 元\n已还利息：{{amount:repaid.interest}} 元，还息至 {{date:repaid.interest_date}}"},
+          {"label": "9.是否存在逾期还款", "hint": "是{{overdue_yes}} 逾期时间：{{date:overdue.date}} 至今已逾期\n否{{overdue_no}}"},
+          {"label": "10.是否签订物的担保(抵押、质押)合同", "hint": "是□ 签订时间：{{date:security.date}}\n否□"},
+          {"label": "11.担保人、担保物", "hint": "担保人：{{security.guarantor}}\n担保物：{{security.collateral}}"},
+          {"label": "12.是否最高额担保(抵押、质押)", "hint": "是□ 担保债权的确定时间：{{date:security.determination_date}} 担保额度：{{amount:security.max_amount}}\n否□"},
+          {"label": "13.是否办理抵押、质押登记", "hint": "是□ 正式登记□ 预告登记□\n否□"},
+          {"label": "14.是否签订保证合同", "hint": "是□ 签订时间：{{date:guarantee.date}} 保证人：{{guarantee.guarantor}} 主要内容：{{guarantee.detail}}\n否□"},
+          {"label": "15.保证方式", "hint": "一般保证 □　连带责任保证□"},
+          {"label": "16.其他担保方式", "hint": "是□ 形式：{{other_security.form}} 签订时间：{{date:other_security.date}}\n否□"},
+          {"label": "17.其他需要说明的内容(可另附页)", "hint": "{{facts}}"},
+          {"label": "18.证据清单(可另附页)", "hint": "{{evidence_text}}"}
+        ]}
+      ]
+    },
+    "financial_loan": {
+      "extends": "private_loan",
+      "subtitle": "(金融借款合同纠纷)",
+      "intro_case": "3.本表所涉内容系针对一般金融借款合同纠纷案件，有些内容可能与您的案件无关，您认为与案件无关的项目可以填“无”或不填；对于本表中勾选项可以在对应项打“√”；您认为另有重要内容需要列明的，可以在本表尾部或者另附页填写。",
+      "row_overrides": {
+        "2.利息": "截至 {{date:dates.as_of_date}} 止，欠利息(复利、罚息) {{amount:amount_breakdown.interest}} 元；计算方式：{{claims.1.calculation}}\n是否请求支付至实际清偿之日止：是□ 否□"
+      }
+    },
+    "sale": {
+      "subtitle": "(买卖合同纠纷)",
+      "intro_case": "3.本表所涉内容系针对一般买卖合同纠纷案件，有些内容可能与您的案件无关，您认为与案件无关的项目可以填“无”或不填；对于本表中勾选项可以在对应项打“√”；您认为另有重要内容需要列明的，可以在本表尾部或者另附页填写。",
+      "sections": [
+        {"name": "当事人信息", "auto": "parties", "rows": []},
+        {"name": "诉讼请求和依据", "note": "原告为卖方时，填写第1项、第2项；原告为买方时，填写第3项、第4项；第5项至第11项为共同项", "rows": [
+          {"label": "1.给付价款(元)", "hint": "{{amount:amount_breakdown.principal}} 元(人民币，下同；如外币需特别注明)"},
+          {"label": "2.迟延给付价款的利息(违约金)", "hint": "截至 {{date:dates.as_of_date}} 止，迟延给付价款的利息 {{amount:amount_breakdown.interest}} 元、违约金 {{amount:amount_breakdown.penalty}} 元\n计算方式：{{claims.1.calculation}}\n是否请求支付至实际清偿之日止：是□ 否□"},
+          {"label": "3.赔偿因卖方违约所受的损失", "hint": "支付赔偿金 {{amount:amount_breakdown.penalty}} 元\n违约类型：迟延履行□ 不履行□ 其他□\n具体情形：\n损失计算依据："},
+          {"label": "4.是否对标的物的瑕疵承担责任", "hint": "是□ 修理□ 重作□ 更换□ 退货□ 减少价款或者报酬□ 其他□\n否□"},
+          {"label": "5.要求继续履行或是解除合同", "hint": "继续履行□ 日内履行完毕付款□供货□义务\n判令解除合同□\n确认买卖合同已于 {{date:contract_termination_date}} 解除□"},
+          {"label": "6.是否主张担保权利", "hint": "是□ 内容：{{security.description}}\n否□"},
+          {"label": "7.是否主张实现债权的费用", "hint": "是□ 费用明细：{{costs.detail}}\n否□"},
+          {"label": "8.其他请求", "hint": "{{claims_text}}"},
+          {"label": "9.标的总额", "hint": "{{amount:amount_breakdown.total_claimed}} 元"},
+          {"label": "10.请求依据", "hint": "合同约定：{{contract_clause}}\n法律规定：{{legal_basis}}"}
+        ]},
+        {"name": "约定管辖和诉讼保全", "rows": [
+          {"label": "1.有无仲裁、法院管辖约定", "hint": "有□ 合同条款及内容：{{jurisdiction_clause}}\n无□"},
+          {"label": "2.是否申请财产保全措施", "hint": "已经诉前保全：是□ 否□\n申请诉讼保全：是□ 否□\n保全法院：{{preservation.court}}　保全时间：{{date:preservation.date}}"}
+        ]},
+        {"name": "事实和理由", "rows": [
+          {"label": "1.合同的签订情况(名称、编号、签订时间、地点等)", "hint": "{{contract_name}} {{contract_no}}\n签订时间：{{date:dates.contract_date}}　签订地点：{{contract_place}}"},
+          {"label": "2.签订主体", "hint": "出卖人(卖方)：{{seller}}\n买受人(买方)：{{buyer}}"},
+          {"label": "3.买卖标的物情况(标的物名称、规格、质量、数量等)", "hint": "{{subject_matter}}"},
+          {"label": "4.合同约定的价格及支付方式", "hint": "单价 {{amount:unit_price}} 元；总价 {{amount:amount_breakdown.principal}} 元\n以现金□转账□票据□其他□方式　一次性□分期□支付"},
+          {"label": "5.合同约定的交货时间、地点、方式、风险承担、安装、调试、验收", "hint": "{{delivery_terms}}"},
+          {"label": "6.合同约定的质量标准及检验方式、质量异议期限", "hint": "{{quality_terms}}"},
+          {"label": "7.合同约定的违约金(定金)", "hint": "违约金□ {{amount:liquidated_damages}} 元(合同条款：第 {{penalty_clause}} 条)\n定金□ {{amount:deposit}} 元(合同条款：第 {{deposit_clause}} 条)\n迟延履行违约金□ {{late_penalty_rate}} %/日(合同条款：第 {{late_penalty_clause}} 条)"},
+          {"label": "8.价款支付及标的物交付情况", "hint": "{{performance_status}}"},
+          {"label": "9.是否存在迟延履行", "hint": "是□ 迟延时间 {{date:delay_date}} 逾期付款□ 逾期交货□\n否□"},
+          {"label": "10.是否催促过履行", "hint": "是□ 催促情况：{{date:demand_date}} 通过 {{demand_method}} 方式进行了催促\n否□"},
+          {"label": "11.买卖合同标的物有无质量争议", "hint": "有□ 具体情况：{{quality_dispute}}\n无□"},
+          {"label": "12.标的物质量规格或履行方式是否存在不符合约定的情况", "hint": "是□ 具体情况：{{nonconformity}}\n否□"},
+          {"label": "13.是否曾就标的物质量问题进行协商", "hint": "是□ 具体情况：{{quality_negotiation}}\n否□"},
+          {"label": "14.被告应当支付的利息、违约金、赔偿金", "hint": "利息□ {{amount:amount_breakdown.interest}} 元\n违约金□ {{amount:amount_breakdown.penalty}} 元\n赔偿金□ {{amount:damages}} 元\n共计 {{amount:amount_breakdown.total_claimed}} 元　计算方式：{{claims.1.calculation}}"},
+          {"label": "15.是否签订物的担保(抵押、质押)合同", "hint": "是□ 签订时间：{{date:security.date}}\n否□"},
+          {"label": "16.担保人、担保物", "hint": "担保人：{{security.guarantor}}\n担保物：{{security.collateral}}"},
+          {"label": "17.是否最高额担保(抵押、质押)", "hint": "是□ 担保债权的确定时间：{{date:security.determination_date}} 担保额度：{{amount:security.max_amount}}\n否□"},
+          {"label": "18.是否办理抵押、质押登记", "hint": "是□ 正式登记□ 预告登记□\n否□"},
+          {"label": "19.是否签订保证合同", "hint": "是□ 签订时间：{{date:guarantee.date}} 保证人：{{guarantee.guarantor}} 主要内容：{{guarantee.detail}}\n否□"},
+          {"label": "20.保证方式", "hint": "一般保证 □　连带责任保证□"},
+          {"label": "21.其他担保方式", "hint": "是□ 形式：{{other_security.form}} 签订时间：{{date:other_security.date}}\n否□"},
+          {"label": "22.其他需要说明的内容(可另附页)", "hint": "{{facts}}"},
+          {"label": "23.证据清单(可另附页)", "hint": "{{evidence_text}}"}
+        ]}
+      ]
+    },
+    "labor": {
+      "subtitle": "(劳动争议纠纷)",
+      "intro_case": "3.本表所涉内容系针对一般劳动争议纠纷案件，有些内容可能与您的案件无关，您认为与案件无关的项目可以填“无”或不填；对于本表中勾选项可以在对应项打“√”；您认为另有重要内容需要列明的，可以在本表尾部或者另附页填写。",
+      "sections": [
+        {"name": "当事人信息", "auto": "parties", "rows": []},
+        {"name": "诉讼请求和依据", "rows": [
+          {"label": "1.是否主张工资支付", "hint": "是□ 否□\n明细：{{wage_claim}}"},
+          {"label": "2.是否主张未签订书面劳动合同双倍工资", "hint": "是□ 否□\n明细：{{double_wage_claim}}"},
+          {"label": "3.是否主张加班费", "hint": "是□ 否□\n明细：{{overtime_claim}}"},
+          {"label": "4.是否主张未休年休假工资", "hint": "是□ 否□\n明细：{{annual_leave_claim}}"},
+          {"label": "5.是否主张未依法缴纳社会保险费造成的经济损失", "hint": "是□ 否□\n明细：{{social_insurance_claim}}"},
+          {"label": "6.是否主张解除劳动合同经济补偿", "hint": "是□ 否□\n明细：{{severance_claim}}"},
+          {"label": "7.是否主张违法解除劳动合同赔偿金", "hint": "是□ 否□\n明细：{{wrongful_termination_claim}}"},
+          {"label": "8.本表未列明的其他请求", "hint": "{{claims_text}}"},
+          {"label": "9.诉讼费用承担(金额及具体主张)", "hint": "{{litigation_cost_claim}}"},
+          {"label": "10.是否已经申请诉前保全", "hint": "是□ 保全法院：{{preservation.court}} 保全文书：{{preservation.document}}\n否□"}
+        ]},
+        {"name": "事实和理由", "rows": [
+          {"label": "1.劳动合同签订情况(合同主体、签订时间、地点、合同名称等)", "hint": "{{contract_name}}\n签订时间：{{date:dates.contract_date}}　签订地点：{{contract_place}}"},
+          {"label": "2.劳动合同履行情况(入职时间、用人单位、工作岗位、工作地点、工资数额及构成、社保、加班、年休假等)", "hint": "{{employment_details}}"},
+          {"label": "3.解除或终止劳动关系情况(原因、经济补偿/赔偿金数额等)", "hint": "{{termination_details}}"},
+          {"label": "4.工伤情况(发生工伤时间、工伤认定情况、伤残等级、工伤费用等)", "hint": "{{work_injury_details}}"},
+          {"label": "5.劳动仲裁相关情况(申请劳动仲裁时间、仲裁请求、仲裁文书、仲裁结果等)", "hint": "仲裁结果提交情况：{{arbitration.status}}\n申请时间：{{date:arbitration.application_date}}\n仲裁请求：{{arbitration.requests}}\n仲裁文书：{{arbitration.document}}"},
+          {"label": "6.其他相关情况(如是否农民工)", "hint": "{{other_employment_details}}"},
+          {"label": "7.诉请依据(法律及司法解释的规定，要写明具体条文)", "hint": "{{legal_basis}}"},
+          {"label": "8.证据清单(可另附页)", "hint": "{{evidence_text}}"}
+        ]}
+      ]
+    },
+    "divorce": {
+      "subtitle": "(离婚纠纷)",
+      "intro_case": "3.本表所涉内容系针对一般离婚纠纷案件，有些内容可能与您的案件无关，您认为与案件无关的项目可以填“无”或不填；对于本表中勾选项可以在对应项打“√”；您认为另有重要内容需要列明的，可以在本表尾部或者另附页填写。",
+      "sections": [
+        {"name": "当事人信息", "auto": "parties", "rows": []},
+        {"name": "诉讼请求和依据", "rows": [
+          {"label": "1.解除婚姻关系", "hint": "请求判令原告与被告离婚□\n其他：{{divorce_request}}"},
+          {"label": "2.夫妻共同财产", "hint": "{{property_division}}"},
+          {"label": "3.夫妻共同债务", "hint": "{{debt_division}}"},
+          {"label": "4.子女直接抚养", "hint": "{{child_custody}}"},
+          {"label": "5.子女抚养费", "hint": "{{child_support}}"},
+          {"label": "6.探望权", "hint": "{{visitation}}"},
+          {"label": "7.离婚损害赔偿/离婚经济补偿/离婚经济帮助", "hint": "{{divorce_compensation}}"},
+          {"label": "8.诉讼费用", "hint": "{{litigation_cost_claim}}"},
+          {"label": "9.本表未列明的其他请求", "hint": "{{claims_text}}"}
+        ]},
+        {"name": "约定管辖和诉讼保全", "rows": [
+          {"label": "1.有无仲裁、法院管辖约定", "hint": "有□ 合同条款及内容：{{jurisdiction_clause}}\n无□"},
+          {"label": "2.是否申请财产保全措施", "hint": "已经诉前保全：是□ 否□\n申请诉讼保全：是□ 否□\n保全法院：{{preservation.court}}　保全时间：{{date:preservation.date}}"}
+        ]},
+        {"name": "事实和理由", "rows": [
+          {"label": "1.婚姻关系基本情况", "hint": "结婚时间：{{date:dates.marriage_date}}　结婚地点：{{marriage_place}}\n感情状况：{{facts}}"},
+          {"label": "2.夫妻共同财产情况", "hint": "{{property_details}}"},
+          {"label": "3.夫妻共同债务情况", "hint": "{{debt_details}}"},
+          {"label": "4.子女直接抚养情况", "hint": "{{child_details}}"},
+          {"label": "5.子女抚养费情况", "hint": "{{child_support_details}}"},
+          {"label": "6.子女探望权情况", "hint": "{{visitation_details}}"},
+          {"label": "7.赔偿/补偿/经济帮助相关情况", "hint": "{{compensation_details}}"},
+          {"label": "8.其他", "hint": "{{other_details}}"},
+          {"label": "9.诉请依据", "hint": "{{legal_basis}}"},
+          {"label": "10.证据清单(可另附页)", "hint": "{{evidence_text}}"}
+        ]}
+      ]
+    },
+    "general": {
+      "subtitle": "",
+      "intro_case": "3.本表所列项目中，与您的案件无关的项目可以填“无”或不填；对于勾选项可以在对应项打“√”；您认为另有重要内容需要列明的，可以在本表尾部或者另附页填写。",
+      "generic": true,
+      "sections": [
+        {"name": "当事人信息", "auto": "parties", "rows": []},
+        {"name": "诉讼请求和依据", "rows": [
+          {"label": "1.诉讼请求", "hint": "{{claims_text}}"},
+          {"label": "2.标的总额", "hint": "{{amount:amount_breakdown.total_claimed}} 元"},
+          {"label": "3.请求依据", "hint": "合同约定：{{contract_clause}}\n法律规定：{{legal_basis}}"}
+        ]},
+        {"name": "约定管辖和诉讼保全", "rows": [
+          {"label": "1.有无仲裁、法院管辖约定", "hint": "有□ 合同条款及内容：{{jurisdiction_clause}}\n无□"},
+          {"label": "2.是否申请财产保全措施", "hint": "已经诉前保全：是□ 否□\n申请诉讼保全：是□ 否□\n保全法院：{{preservation.court}}　保全时间：{{date:preservation.date}}"}
+        ]},
+        {"name": "事实和理由", "rows": [
+          {"label": "1.事实与理由", "hint": "{{facts}}"},
+          {"label": "2.证据清单(可另附页)", "hint": "{{evidence_text}}"}
+        ]}
+      ]
+    }
+  }
+}

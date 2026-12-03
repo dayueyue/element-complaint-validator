@@ -1,0 +1,60 @@
+{
+  "case_type": "民间借贷纠纷",
+  "case_type_code": "private_loan",
+  "parties": {
+    "plaintiffs": [
+      {
+        "type": "natural",
+        "name": "张三",
+        "id_number": null,
+        "address": "某某地方",
+        "phone": null,
+        "source": "起诉状首部：原告……（原文残缺）"
+      }
+    ],
+    "defendants": [
+      {
+        "type": "legal",
+        "name": "某某公司",
+        "credit_code": null,
+        "legal_representative": null,
+        "address": null
+      }
+    ]
+  },
+  "claims": [
+    {
+      "item": "判令被告偿还借款本金及利息",
+      "amount": 100000.00,
+      "amount_cn": "壹拾万元整",
+      "source": "诉讼请求：判令被告偿还借款本金及利息"
+    },
+    {
+      "item": "判令被告支付违约金",
+      "amount": 5000.00,
+      "amount_cn": "伍仟元整",
+      "source": "诉讼请求：违约金5000元"
+    }
+  ],
+  "amount_breakdown": {
+    "principal": 100000.00,
+    "interest": 8000.00,
+    "penalty": 5000.00,
+    "total_claimed": 105000.00,
+    "source": "原告诉请总额105000元"
+  },
+  "interest_rate": 0.24,
+  "dates": {
+    "contract_date": "2024-13-45",
+    "incident_date": "2026-12-30",
+    "repayment_deadline": "2023-05-01",
+    "filing_date": "2026-11-01",
+    "birth_dates": ["2015-03-01"],
+    "entity_established": "2025-01-01",
+    "source": "起诉状事实部分"
+  },
+  "facts": "被告向原告借款人民币100000元，另有利息8000元。2024年2月30日签订借条。",
+  "evidence": [],
+  "court": null,
+  "missing_reasons": ["parties.defendants.0.credit_code"]
+}

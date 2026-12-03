@@ -1,0 +1,115 @@
+{
+  "case_type": "民间借贷纠纷",
+  "decision": "BLOCKED",
+  "decision_label": "拦截",
+  "error_count": 10,
+  "warning_count": 5,
+  "info_count": 0,
+  "issues": [
+    {
+      "severity": "ERROR",
+      "module": "check_required",
+      "field": "court",
+      "message": "必填要素缺失：管辖法院",
+      "suggestion": "请从原始材料补充「管辖法院」；确实无法取得的，保留空值并在回复中说明。"
+    },
+    {
+      "severity": "ERROR",
+      "module": "check_required",
+      "field": "parties.plaintiffs.0.id_number",
+      "message": "原告1（自然人）证件号码缺失",
+      "suggestion": "请补充证件号码；自然人当事人为立案必填项。"
+    },
+    {
+      "severity": "ERROR",
+      "module": "check_required",
+      "field": "parties.plaintiffs.0.phone",
+      "message": "原告1（自然人）联系电话缺失",
+      "suggestion": "请补充联系电话；自然人当事人为立案必填项。"
+    },
+    {
+      "severity": "ERROR",
+      "module": "check_required",
+      "field": "parties.defendants.0.credit_code",
+      "message": "被告1（法人/组织）统一社会信用代码缺失",
+      "suggestion": "请补充统一社会信用代码。"
+    },
+    {
+      "severity": "ERROR",
+      "module": "check_required",
+      "field": "parties.defendants.0.address",
+      "message": "被告1（法人/组织）住所地缺失",
+      "suggestion": "请补充住所地。"
+    },
+    {
+      "severity": "ERROR",
+      "module": "check_required",
+      "field": "parties.defendants.0.legal_representative",
+      "message": "被告1（法人/组织）法定代表人缺失",
+      "suggestion": "请补充法定代表人。"
+    },
+    {
+      "severity": "ERROR",
+      "module": "check_amounts",
+      "field": "amount_breakdown.total_claimed",
+      "message": "金额勾稽不平：分项合计 113000.0 ≠ 诉请总额 105000.0",
+      "suggestion": "请核对本金、利息、违约金与诉请总额，差额超过 0.01 元须补正。"
+    },
+    {
+      "severity": "ERROR",
+      "module": "check_dates",
+      "field": "dates.contract_date",
+      "message": "合同签订日格式非法：'2024-13-45'，应为 YYYY-MM-DD",
+      "suggestion": "请统一为 YYYY-MM-DD 格式（如 2026-01-15），并确认是真实存在的日期。"
+    },
+    {
+      "severity": "ERROR",
+      "module": "check_dates",
+      "field": "dates.repayment_deadline",
+      "message": "时序倒置：事实发生日晚于还款期限",
+      "suggestion": "dates.incident_date 为 2026-12-30，dates.repayment_deadline 为 2023-05-01，请核对。"
+    },
+    {
+      "severity": "ERROR",
+      "module": "check_dates",
+      "field": "dates.incident_date",
+      "message": "事实发生日晚于起诉日，属于尚未发生的事实",
+      "suggestion": "请核对日期是否填反或使用未来日期。"
+    },
+    {
+      "severity": "WARNING",
+      "module": "check_amounts",
+      "field": "facts",
+      "message": "事实与理由中出现金额 8000，与诉讼请求金额不一致",
+      "suggestion": "请确认是笔误、已偿还部分还是另有计算依据；必要时在事实中说明。"
+    },
+    {
+      "severity": "WARNING",
+      "module": "check_amounts",
+      "field": "interest_rate",
+      "message": "约定利率 24.00% 高于所提供 LPR 四倍上限 13.800%",
+      "suggestion": "请核对利息主张；本工具不作法律结论，请由律师判断。"
+    },
+    {
+      "severity": "WARNING",
+      "module": "check_dates",
+      "field": "dates.repayment_deadline",
+      "message": "距起诉日已 1280 天，超过 3 年",
+      "suggestion": "请核对是否存在诉讼时效中断、中止情形；本工具不作时效认定。"
+    },
+    {
+      "severity": "WARNING",
+      "module": "check_dates",
+      "field": "dates.birth_dates.0",
+      "message": "当事人起诉时未满 18 周岁（出生 2015-03-01）",
+      "suggestion": "请核对是否需由法定代理人代为诉讼。"
+    },
+    {
+      "severity": "WARNING",
+      "module": "check_antifabrication",
+      "field": "parties.plaintiffs.0.name",
+      "message": "字段命中疑似占位值：'张三'",
+      "suggestion": "占位值不等于事实。如确为真实信息，请补充 source 原文依据；否则留空。"
+    }
+  ]
+}
